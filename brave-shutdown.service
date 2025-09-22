@@ -1,0 +1,12 @@
+[Unit]
+Description=Properly stop Brave Browser user instance
+DefaultDependencies=no
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStop=bash -c "pkill -TERM brave ; sleep 2"
+
+[Install]
+WantedBy=shutdown.target
